@@ -1,0 +1,31 @@
+name: Build DSF.exe
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Kaynak kodları çek
+        uses: actions/checkout@v4
+
+      - name: DSF.exe derle (C# WinForms)
+        shell: cmd
+        run: |
+          "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /utf8output /target:winexe /win32icon:dsf.ico /out:DSF.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:System.Management.dll Program.cs
+
+      - name: SHA-256 doğrulama kodu üret
+        shell: pwsh
+        run: |
+          (Get-FileHash DSF.exe -Algorithm SHA256).Hash | Out-File -FilePath DSF.exe.sha256.txt -Encoding ascii
+
+      - name: Derlenen DSF.exe çıktısını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: DSF-Windows
+          path: |
+            DSF.exe
+            DSF.exe.sha256.txt

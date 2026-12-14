@@ -1,0 +1,6 @@
+DSF.exe
+DSF.exe.sha256.txt
+*.user
+*.suo
+bin/
+obj/
