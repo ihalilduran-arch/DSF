@@ -18,8 +18,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("İbrahim HD")]
 [assembly: AssemblyProduct("DSF")]
 [assembly: AssemblyCopyright("© 2026 İbrahim HD")]
-[assembly: AssemblyVersion("4.0.0.0")]
-[assembly: AssemblyFileVersion("4.0.0.0")]
+[assembly: AssemblyVersion("4.1.0.0")]
+[assembly: AssemblyFileVersion("4.1.0.0")]
 
 namespace DSF
 {
@@ -113,7 +113,7 @@ namespace DSF
 
         public MainForm()
         {
-            Text = "DSF v4.0 // CYBERPUNK KURULUM & DNS ARACI";
+            Text = "DSF v4.1 // CYBERPUNK KURULUM & DNS ARACI";
             Size = new Size(1020, 840);
             MinimumSize = new Size(900, 700);
             StartPosition = FormStartPosition.CenterScreen;
@@ -200,9 +200,11 @@ namespace DSF
                 new AppItem { Category = "Yapay Zekâ (AI) Masaüstü & Kodlama", Name = "Claude Code (Anthropic)", Description = "Anthropic Claude terminal/kodlama asistanı", WingetId = "Anthropic.ClaudeCode", Source = "winget", EstimatedSizeMB = 35, DefaultChecked = false },
                 new AppItem { Category = "Yapay Zekâ (AI) Masaüstü & Kodlama", Name = "Codex CLI (OpenAI)", Description = "OpenAI Codex yerel geliştirme asistanı", WingetId = "OpenAI.Codex", Source = "winget", EstimatedSizeMB = 40, DefaultChecked = false },
                 new AppItem { Category = "Yapay Zekâ (AI) Masaüstü & Kodlama", Name = "Grok Build CLI (xAI)", Description = "xAI Grok Build geliştirici ve kodlama aracı", WingetId = "xAI.GrokBuild", Source = "winget", EstimatedSizeMB = 40, DefaultChecked = false },
+                new AppItem { Category = "Yapay Zekâ (AI) Masaüstü & Kodlama", Name = "Qwen Desktop", Description = "Alibaba Qwen resmi Windows masaüstü uygulaması", WingetId = "Alibaba.Qwen", Source = "winget", EstimatedSizeMB = 119, DefaultChecked = false },
                 new AppItem { Category = "Yapay Zekâ (AI) Masaüstü & Kodlama", Name = "Claude Desktop", Description = "Anthropic Claude resmi Windows masaüstü uygulaması", WingetId = "Anthropic.Claude", Source = "winget", EstimatedSizeMB = 120, DefaultChecked = false },
                 new AppItem { Category = "Yapay Zekâ (AI) Masaüstü & Kodlama", Name = "ChatGPT Desktop", Description = "OpenAI ChatGPT resmi Windows masaüstü uygulaması", WingetId = "OpenAI.ChatGPT", Source = "winget", EstimatedSizeMB = 140, DefaultChecked = false },
                 new AppItem { Category = "Yapay Zekâ (AI) Masaüstü & Kodlama", Name = "Google Antigravity", Description = "Google Antigravity yapay zekâ geliştirme platformu", WingetId = "Google.Antigravity", Source = "winget", EstimatedSizeMB = 220, DefaultChecked = false },
+                new AppItem { Category = "Yapay Zekâ (AI) Masaüstü & Kodlama", Name = "DeepSeek Harness", Description = "DeepSeek resmi açık kaynak ajan (dsh) masaüstü uygulaması", WingetId = "DeepSeek.DeepSeekHarnessDesktop", Source = "winget", EstimatedSizeMB = 298, DefaultChecked = false },
 
                 // 8. Android Emülatörler & Medya
                 new AppItem { Category = "Android Emülatörler & Medya", Name = "VLC Media Player", Description = "Tüm video ve ses formatlarını sorunsuz açan oynatıcı", WingetId = "VideoLAN.VLC", Source = "winget", EstimatedSizeMB = 45, DefaultChecked = true },
@@ -876,7 +878,7 @@ namespace DSF
         private async void MainForm_Shown(object sender, EventArgs e)
         {
             AdjustItemWidths();
-            AppendLog("DSF v4.0 Cyberpunk başlatıldı — Donanım ve Winget kontrol ediliyor...");
+            AppendLog("DSF v4.1 Cyberpunk başlatıldı — Donanım ve Winget kontrol ediliyor...");
 
             var hwTask = Task.Run(() => ReadHardwareInfo());
             var wingetTask = Task.Run(() => CheckWingetAvailable());
@@ -1137,7 +1139,7 @@ namespace DSF
                     AppendLog(string.Format("    • Resmi bağlantıdan indiriliyor: {0}", app.DirectFileName));
 
                     var req = (HttpWebRequest)WebRequest.Create(app.DirectUrl);
-                    req.UserAgent = "DSF-Installer/4.0";
+                    req.UserAgent = "DSF-Installer/4.1";
                     using (var resp = (HttpWebResponse)req.GetResponse())
                     using (var stream = resp.GetResponseStream())
                     using (var fs = new FileStream(localPath, FileMode.Create, FileAccess.Write, FileShare.None))
